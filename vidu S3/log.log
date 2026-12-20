@@ -1,0 +1,21 @@
+[knguyen@roihu-gpu-login1 ~]$ sacct -j 4093694 --format=JobID,JobName%15,Elapsed,State,AllocTRES%50,Start,End
+JobID                JobName    Elapsed      State                                          AllocTRES               Start                 End 
+------------ --------------- ---------- ---------- -------------------------------------------------- ------------------- ------------------- 
+4093694           run-all.sh   00:23:52  COMPLETED billing=72,cpu=72,gres/gpu:gh200=4,mem=868344M,no+ 2026-12-18T08:14:11 2026-12-18T08:38:03 
+4093694.bat+           batch   00:23:52  COMPLETED         cpu=72,gres/gpu:gh200=4,mem=868344M,node=1 2026-12-18T08:14:11 2026-12-18T08:38:03 
+4093694.ext+          extern   00:23:52  COMPLETED billing=72,cpu=72,gres/gpu:gh200=4,mem=868344M,no+ 2026-12-18T08:14:11 2026-12-18T08:38:03 
+
+
+[knguyen@roihu-gpu-login1 ~]$ grep -E "=== (START|END)" /scratch/project_2021654/knguyen/vidu-outputs/all-4093694.out
+=== START correct-audio-and-photo audio=18.900000s duration=18.5s Fri Dec 18 08:14:12 AM EET 2026 ===
+=== END correct-audio-and-photo Fri Dec 18 08:18:59 AM EET 2026 ===
+=== START wall_example audio=18.900000s duration=18.5s Fri Dec 18 08:18:59 AM EET 2026 ===
+=== END wall_example Fri Dec 18 08:23:25 AM EET 2026 ===
+=== START experiment_vietnamese audio=13.822653s duration=13.5s Fri Dec 18 08:23:25 AM EET 2026 ===
+=== END experiment_vietnamese Fri Dec 18 08:27:11 AM EET 2026 ===
+=== START experiment_silent audio=10.000000s duration=9.5s Fri Dec 18 08:27:11 AM EET 2026 ===
+=== END experiment_silent Fri Dec 18 08:30:15 AM EET 2026 ===
+=== START silent_smile audio=10.000000s duration=9.5s Fri Dec 18 08:30:15 AM EET 2026 ===
+=== END silent_smile Fri Dec 18 08:33:25 AM EET 2026 ===
+=== START experiment_anime audio=18.900000s duration=18.5s Fri Dec 18 08:33:25 AM EET 2026 ===
+=== END experiment_anime Fri Dec 18 08:38:02 AM EET 2026 ===

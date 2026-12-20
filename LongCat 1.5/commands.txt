@@ -1,0 +1,77 @@
+LongCat-Video-Avatar 1.5 - commands used on CSC Roihu
+====================================================
+
+Repository : https://github.com/meituan-longcat/LongCat-Video
+Location   : /scratch/project_2021654/knguyen/LongCat-Video
+Venv       : /projappl/project_2021654/knguyen/longcat-venv (activated by env.sh)
+Inputs     : JSON files in assets/avatar/ (image path, audio path and text prompt)
+Settings   : distilled model (--use_distill, 8 steps), 480p, no LoRA mixing (--mix_steps=0),
+             --ref_img_index=10, --mask_frame_range=0. The seed is fixed to 42 in the script.
+
+
+1. Download the weights (on a login node, no GPU needed)
+--------------------------------------------------------
+cd /scratch/project_2021654/knguyen/LongCat-Video
+source env.sh
+
+# Keep the Hugging Face cache on scratch, not in the small home quota
+export HF_HOME=/scratch/project_2021654/knguyen/hf_cache
+export HF_XET_CACHE=/scratch/project_2021654/knguyen/hf_cache/xet
+
+# The script loads the base model from weights/LongCat-Video, next to the avatar weights
+hf download meituan-longcat/LongCat-Video --local-dir ./weights/LongCat-Video
+hf download meituan-longcat/LongCat-Video-Avatar-1.5 --local-dir ./weights/LongCat-Video-Avatar-1.5
+
+# Both folders must exist and be complete
+du -sh weights/*
+
+
+2. Start an interactive GPU session (one GH200)
+-----------------------------------------------
+srun --account=project_2021654 --partition=gpuinteractive --gres=gpu:gh200:1 --cpus-per-task=8 --mem=64G --time=02:00:00 --pty bash
+
+# One run takes about 12 minutes, so a 15-minute test session fits only one run.
+
+
+3. Load the environment
+-----------------------
+cd /scratch/project_2021654/knguyen/LongCat-Video
+source env.sh
+
+# Must print True
+python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"
+
+
+4. Run the settings
+-------------------
+# Each command prints the wall-clock time ("real") at the end and saves the log.
+# --num_segments depends on the audio length: 6 for 18.9 s, 4 for 13.8 s, 3 for 10 s.
+
+# S1: own photo + English speech (18.9 s)
+{ time torchrun --nproc_per_node=1 run_demo_avatar_single_audio_to_video.py --context_parallel_size=1 --checkpoint_dir=./weights/LongCat-Video-Avatar-1.5 --stage_1=ai2v --input_json=assets/avatar/correct-audio-and-photo.json --output_dir=./outputs/s1-correct-audio-and-photo --resolution=480p --use_distill --mix_steps=0 --model_type=avatar-v1.5 --num_segments=6 --ref_img_index=10 --mask_frame_range=0 ; } 2>&1 | grep -v pthread_setaffinity_np | tee outputs_s1.log
+
+# S2: own photo + Vietnamese speech (13.8 s)
+{ time torchrun --nproc_per_node=1 run_demo_avatar_single_audio_to_video.py --context_parallel_size=1 --checkpoint_dir=./weights/LongCat-Video-Avatar-1.5 --stage_1=ai2v --input_json=assets/avatar/experiment_vietnamese.json --output_dir=./outputs/s2-vietnamese --resolution=480p --use_distill --mix_steps=0 --model_type=avatar-v1.5 --num_segments=4 --ref_img_index=10 --mask_frame_range=0 ; } 2>&1 | grep -v pthread_setaffinity_np | tee outputs_s2.log
+
+# S3: own photo + silence (10 s), talking prompt
+{ time torchrun --nproc_per_node=1 run_demo_avatar_single_audio_to_video.py --context_parallel_size=1 --checkpoint_dir=./weights/LongCat-Video-Avatar-1.5 --stage_1=ai2v --input_json=assets/avatar/experiment_silent.json --output_dir=./outputs/s3-silent-talking --resolution=480p --use_distill --mix_steps=0 --model_type=avatar-v1.5 --num_segments=3 --ref_img_index=10 --mask_frame_range=0 ; } 2>&1 | grep -v pthread_setaffinity_np | tee outputs_s3.log
+
+# S4: own photo + silence (10 s), smiling prompt
+{ time torchrun --nproc_per_node=1 run_demo_avatar_single_audio_to_video.py --context_parallel_size=1 --checkpoint_dir=./weights/LongCat-Video-Avatar-1.5 --stage_1=ai2v --input_json=assets/avatar/silent_smile.json --output_dir=./outputs/s4-silent-smile --resolution=480p --use_distill --mix_steps=0 --model_type=avatar-v1.5 --num_segments=3 --ref_img_index=10 --mask_frame_range=0 ; } 2>&1 | grep -v pthread_setaffinity_np | tee outputs_s4.log
+
+# S5: 2D anime image + English speech (18.9 s)
+{ time torchrun --nproc_per_node=1 run_demo_avatar_single_audio_to_video.py --context_parallel_size=1 --checkpoint_dir=./weights/LongCat-Video-Avatar-1.5 --stage_1=ai2v --input_json=assets/avatar/experiment_anime.json --output_dir=./outputs/s5-anime --resolution=480p --use_distill --mix_steps=0 --model_type=avatar-v1.5 --num_segments=6 --ref_img_index=10 --mask_frame_range=0 ; } 2>&1 | grep -v pthread_setaffinity_np | tee outputs_s5.log
+
+# S6: wall image + English speech (18.9 s)
+{ time torchrun --nproc_per_node=1 run_demo_avatar_single_audio_to_video.py --context_parallel_size=1 --checkpoint_dir=./weights/LongCat-Video-Avatar-1.5 --stage_1=ai2v --input_json=assets/avatar/wall_example.json --output_dir=./outputs/s6-wall --resolution=480p --use_distill --mix_steps=0 --model_type=avatar-v1.5 --num_segments=6 --ref_img_index=10 --mask_frame_range=0 ; } 2>&1 | grep -v pthread_setaffinity_np | tee outputs_s6.log
+
+
+5. Notes
+--------
+- The --output_dir names above are new names; the original output folders may be named differently.
+- If the run fails with "Repo id must be in the form 'repo_name' ... '../LongCat-Video'",
+  one of the two weight folders is missing (see step 1).
+- If the download fails with "Disk quota exceeded", the cache is filling the home quota;
+  set HF_HOME and HF_XET_CACHE to scratch as in step 1.
+- Measured time for S1 on one GH200: real 12m6.688s, of which about 289 s was denoising
+  (6 segments x 8 steps, about 48 s per segment).

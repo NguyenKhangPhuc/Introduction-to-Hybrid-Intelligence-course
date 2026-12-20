@@ -1,0 +1,2 @@
+
+sbatch run-all.sh

@@ -1,0 +1,7 @@
+{
+    "prompt": "A person sits in an interview setting, looking straight into the camera with a gentle, quiet smile. Their lips stay softly closed and they are not speaking. The person is calm and still, with only tiny, natural movements. The background is steady and the lighting is soft and even.",
+    "cond_image": "assets/avatar/my own/phuc-nguyen.jpg",
+    "cond_audio": {
+        "person1": "assets/avatar/my own/silent.wav"
+    }
+}

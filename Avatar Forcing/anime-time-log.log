@@ -1,0 +1,20 @@
+
+Loading weights:   0%|          | 0/210 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 210/210 [00:00<00:00, 11095.76it/s]
+[transformers] [1mWav2VecModel LOAD REPORT[0m from: pretrained_dir/wav2vec2-base-960h
+Key               | Status     | 
+------------------+------------+-
+lm_head.bias      | UNEXPECTED | 
+lm_head.weight    | UNEXPECTED | 
+masked_spec_embed | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+> Loaded Motion Latent Autoencoder from: pretrained_dir/motion_autoencoder.pth
+> Loaded Avatar Forcing from: pretrained_dir/flow_transformer.pth
+
+real	0m47.262s
+user	0m50.131s
+sys	0m6.498s

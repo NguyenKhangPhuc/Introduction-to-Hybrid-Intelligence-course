@@ -1,0 +1,7 @@
+{
+    "prompt": "A person sits in an interview setting, looking straight into the camera, holding a microphone close to their mouth and speaking naturally. Their eyes stay fixed forward on the camera, with a calm, attentive expression and only small, natural head movements. The background is steady and the lighting is soft and even.",
+    "cond_image": "assets/avatar/my own/wall-image.jpg",
+    "cond_audio": {
+        "person1": "assets/avatar/my own/audio-for-experiment.wav"
+    }
+}

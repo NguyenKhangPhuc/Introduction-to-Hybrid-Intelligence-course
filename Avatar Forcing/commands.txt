@@ -1,0 +1,65 @@
+Avatar Forcing - commands used on CSC Roihu
+==========================================
+
+Repository : https://github.com/TaekyungKi/AvatarForcing
+Location   : /scratch/project_2021654/knguyen/AvatarForcing
+Inputs     : data/ inside the repository folder
+Settings   : 10 sampling steps (--nfe 10), audio CFG 2, user CFG 1, seed 25
+User side  : the example user video (preprocessed frames in data/user/) and data/user.wav,
+             the same for every setting
+
+
+1. Start an interactive GPU session (one GH200)
+-----------------------------------------------
+srun --account=project_2021654 --partition=gpuinteractive --gres=gpu:gh200:1 --cpus-per-task=8 --mem=64G --time=02:00:00 --pty bash
+
+# Check the GPU and note the job ID
+nvidia-smi
+echo $SLURM_JOB_ID
+
+
+2. Load the environment
+-----------------------
+cd /scratch/project_2021654/knguyen/AvatarForcing
+module purge
+module load python-pytorch/2.10
+source venv/bin/activate
+
+# Must print True
+python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"
+
+
+3. Run the settings
+-------------------
+# Each command prints the wall-clock time ("real") at the end and saves the log.
+
+# S1: own photo + English speech (first 15 s of the 18.9 s recording)
+{ time python inference.py --avatar_ref_path data/phuc-nguyen.jpg --avatar_audio_path data/audio-for-experiment-15s.wav --user_audio_path data/user.wav --user_video_path data/user/ --a_cfg_scale 2 --u_cfg_scale 1 --nfe 10 --seed 25 --result_dir results/s1-own-photo-english ; } 2>&1 | tee af_s1.log
+
+# S2: own photo + Vietnamese speech (full 13.8 s recording)
+{ time python inference.py --avatar_ref_path data/phuc-nguyen.jpg --avatar_audio_path data/vietnamese-language.wav --user_audio_path data/user.wav --user_video_path data/user/ --a_cfg_scale 2 --u_cfg_scale 1 --nfe 10 --seed 25 --result_dir results/s2-own-photo-vietnamese ; } 2>&1 | tee af_s2.log
+
+# S3: silence with a talking prompt - NOT RUN (Avatar Forcing has no text input)
+
+# S4: own photo + silent audio (10 s), no prompt
+# VERIFY: assumed the full silent.wav was used
+{ time python inference.py --avatar_ref_path data/phuc-nguyen.jpg --avatar_audio_path data/silent.wav --user_audio_path data/user.wav --user_video_path data/user/ --a_cfg_scale 2 --u_cfg_scale 1 --nfe 10 --seed 25 --result_dir results/s4-own-photo-silent ; } 2>&1 | tee af_s4.log
+
+# S5: 2D anime image + English speech (first 15 s)
+{ time python inference.py --avatar_ref_path data/anime-image.jpg --avatar_audio_path data/audio-for-experiment-15s.wav --user_audio_path data/user.wav --user_video_path data/user/ --a_cfg_scale 2 --u_cfg_scale 1 --nfe 10 --seed 25 --result_dir results/s5-anime-english ; } 2>&1 | tee af_s5.log
+
+# S6: wall image + English speech (first 15 s)
+# Expected result: stops with the error "no face detected", no video is produced
+{ time python inference.py --avatar_ref_path data/wall-image.jpg --avatar_audio_path data/audio-for-experiment-15s.wav --user_audio_path data/user.wav --user_video_path data/user/ --a_cfg_scale 2 --u_cfg_scale 1 --nfe 10 --seed 25 --result_dir results/s6-wall-english ; } 2>&1 | tee af_s6.log
+
+
+4. Notes
+--------
+- The --result_dir names above are new names; the original output folders may be named differently.
+- data/user/ holds the preprocessed frames of the user video. Passing the raw data/user.mp4
+  gives "torch.cat(): expected a non-empty list of Tensors". To create the frames, see:
+  python preprocess_user_video.py --help
+- If CUDA fails with "Error 803: unsupported display driver / cuda driver combination",
+  the node has no usable GPU or the wrong PyTorch module is loaded. Start a new GPU session
+  and load python-pytorch/2.10.
+- Measured time for S5 on one GH200: real 0m47.262s.

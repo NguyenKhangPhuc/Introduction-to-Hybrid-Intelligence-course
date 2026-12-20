@@ -1,0 +1,187 @@
+Supported flash-attn versions are >= 2.1.1, <= 2.8.3. Found flash-attn 2.8.3.post1.
+TMA benchmarks will be running without grid constant TMA descriptor.
+[rank 0] init_device_mesh [dp_size x cp_size]: [1 x 1]
+[rank 0] mesh_2d: DeviceMesh((dp=1, cp=1), 'cuda', stride=((), ()))
+[rank 0] [dp_rank, cp_rank]: [0, 0],  dp_ranks: [0], cp_ranks: [0]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] The tokenizer you are loading from './weights/LongCat-Video-Avatar-1.5/../LongCat-Video' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+
+Loading weights:   0%|          | 0/242 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/242 [00:00<02:54,  1.38it/s]
+Loading weights:   3%|▎         | 7/242 [00:02<01:13,  3.22it/s]
+Loading weights:  12%|█▏        | 28/242 [00:03<00:24,  8.74it/s]
+Loading weights:  12%|█▏        | 29/242 [00:03<00:24,  8.56it/s]
+Loading weights:  15%|█▌        | 37/242 [00:05<00:26,  7.64it/s]
+Loading weights:  16%|█▌        | 38/242 [00:05<00:27,  7.44it/s]
+Loading weights:  18%|█▊        | 43/242 [00:05<00:24,  8.21it/s]
+Loading weights:  19%|█▉        | 47/242 [00:06<00:31,  6.22it/s]
+Loading weights:  20%|█▉        | 48/242 [00:07<00:30,  6.41it/s]
+Loading weights:  20%|██        | 49/242 [00:07<00:36,  5.29it/s]
+Loading weights:  23%|██▎       | 55/242 [00:07<00:21,  8.77it/s]
+Loading weights:  24%|██▎       | 57/242 [00:08<00:37,  4.93it/s]
+Loading weights:  24%|██▍       | 58/242 [00:09<00:39,  4.71it/s]
+Loading weights:  26%|██▌       | 63/242 [00:09<00:26,  6.68it/s]
+Loading weights:  27%|██▋       | 65/242 [00:09<00:23,  7.42it/s]
+Loading weights:  28%|██▊       | 67/242 [00:10<00:39,  4.40it/s]
+Loading weights:  29%|██▊       | 69/242 [00:11<00:38,  4.49it/s]
+Loading weights:  30%|███       | 73/242 [00:11<00:24,  6.84it/s]
+Loading weights:  40%|████      | 98/242 [00:12<00:11, 12.86it/s]
+Loading weights:  41%|████▏     | 100/242 [00:13<00:11, 12.43it/s]
+Loading weights:  44%|████▍     | 107/242 [00:14<00:16,  8.07it/s]
+Loading weights:  47%|████▋     | 113/242 [00:15<00:15,  8.43it/s]
+Loading weights:  48%|████▊     | 117/242 [00:16<00:19,  6.42it/s]
+Loading weights:  49%|████▉     | 119/242 [00:17<00:20,  5.89it/s]
+Loading weights:  51%|█████     | 123/242 [00:17<00:16,  7.21it/s]
+Loading weights:  52%|█████▏    | 127/242 [00:18<00:22,  5.21it/s]
+Loading weights:  53%|█████▎    | 128/242 [00:18<00:23,  4.95it/s]
+Loading weights:  53%|█████▎    | 129/242 [00:19<00:22,  4.93it/s]
+Loading weights:  55%|█████▍    | 133/242 [00:19<00:15,  6.87it/s]
+Loading weights:  56%|█████▌    | 135/242 [00:19<00:13,  7.68it/s]
+Loading weights:  57%|█████▋    | 137/242 [00:20<00:22,  4.64it/s]
+Loading weights:  59%|█████▊    | 142/242 [00:20<00:13,  7.57it/s]
+Loading weights:  60%|█████▉    | 144/242 [00:20<00:11,  8.25it/s]
+Loading weights:  60%|██████    | 146/242 [00:21<00:13,  7.25it/s]
+Loading weights:  61%|██████    | 148/242 [00:22<00:24,  3.80it/s]
+Loading weights:  62%|██████▏   | 149/242 [00:22<00:23,  4.04it/s]
+Loading weights:  63%|██████▎   | 153/242 [00:23<00:16,  5.41it/s]
+Loading weights:  64%|██████▍   | 155/242 [00:23<00:13,  6.42it/s]
+Loading weights:  65%|██████▍   | 157/242 [00:24<00:23,  3.58it/s]
+Loading weights:  66%|██████▌   | 159/242 [00:24<00:21,  3.81it/s]
+Loading weights:  67%|██████▋   | 163/242 [00:25<00:13,  5.89it/s]
+Loading weights:  69%|██████▉   | 167/242 [00:26<00:17,  4.19it/s]
+Loading weights:  69%|██████▉   | 168/242 [00:26<00:17,  4.23it/s]
+Loading weights:  70%|██████▉   | 169/242 [00:26<00:16,  4.33it/s]
+Loading weights:  71%|███████▏  | 173/242 [00:27<00:11,  6.22it/s]
+Loading weights:  72%|███████▏  | 175/242 [00:27<00:09,  7.21it/s]
+Loading weights:  73%|███████▎  | 177/242 [00:28<00:15,  4.08it/s]
+Loading weights:  74%|███████▎  | 178/242 [00:28<00:15,  4.05it/s]
+Loading weights:  74%|███████▍  | 179/242 [00:28<00:16,  3.84it/s]
+Loading weights:  76%|███████▌  | 183/242 [00:29<00:08,  6.79it/s]
+Loading weights:  76%|███████▋  | 185/242 [00:29<00:08,  7.09it/s]
+Loading weights:  77%|███████▋  | 187/242 [00:30<00:14,  3.74it/s]
+Loading weights:  78%|███████▊  | 189/242 [00:30<00:12,  4.09it/s]
+Loading weights:  80%|███████▉  | 193/242 [00:31<00:08,  5.68it/s]
+Loading weights:  81%|████████▏ | 197/242 [00:32<00:10,  4.19it/s]
+Loading weights:  82%|████████▏ | 198/242 [00:32<00:09,  4.49it/s]
+Loading weights:  82%|████████▏ | 199/242 [00:33<00:09,  4.36it/s]
+Loading weights:  86%|████████▌ | 208/242 [00:34<00:06,  5.60it/s]
+Loading weights:  86%|████████▋ | 209/242 [00:34<00:06,  5.35it/s]
+Loading weights:  90%|████████▉ | 217/242 [00:36<00:04,  5.69it/s]
+Loading weights:  92%|█████████▏| 223/242 [00:36<00:02,  7.20it/s]
+Loading weights:  93%|█████████▎| 225/242 [00:36<00:02,  7.47it/s]
+Loading weights:  94%|█████████▍| 227/242 [00:37<00:02,  6.03it/s]
+Loading weights:  94%|█████████▍| 228/242 [00:37<00:02,  5.72it/s]
+Loading weights:  95%|█████████▍| 229/242 [00:37<00:02,  4.79it/s]
+Loading weights:  97%|█████████▋| 235/242 [00:38<00:00,  8.46it/s]
+Loading weights:  98%|█████████▊| 237/242 [00:39<00:01,  4.64it/s]
+Loading weights: 100%|██████████| 242/242 [00:43<00:00,  2.03it/s]
+Loading weights: 100%|██████████| 242/242 [00:43<00:00,  5.53it/s]
+The config attributes {'architectures': ['LongCatVideoAvatarTransformer3DModel'], 'model_max_length': 512} were passed to LongCatVideoAvatarTransformer3DModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading checkpoint shards:  17%|█▋        | 1/6 [00:00<00:00,  8.84it/s]
+Loading checkpoint shards:  33%|███▎      | 2/6 [00:00<00:00,  8.64it/s]
+Loading checkpoint shards:  50%|█████     | 3/6 [00:00<00:00,  8.52it/s]
+Loading checkpoint shards:  67%|██████▋   | 4/6 [00:00<00:00,  8.71it/s]
+Loading checkpoint shards:  83%|████████▎ | 5/6 [00:00<00:00,  8.51it/s]
+Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00,  8.52it/s]
+Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00,  8.57it/s]
+[INFO] Statically merging distillation LoRA: ./weights/LongCat-Video-Avatar-1.5/lora/dmd_lora.safetensors
+create LoRA network. base dim (rank): 128, alpha: 64
+create LoRA for model: 336 modules.
+[INFO] Statically merged LoRA into 336 Linear modules: multiplier=0.8
+
+Loading weights:   0%|          | 0/1259 [00:00<?, ?it/s]
+Loading weights:  33%|███▎      | 417/1259 [00:00<00:00, 4158.98it/s]
+Loading weights:  66%|██████▌   | 833/1259 [00:00<00:00, 3976.31it/s]
+Loading weights: 100%|██████████| 1259/1259 [00:00<00:00, 4109.91it/s]
+2026-12-19 16:09:41,532 - INFO - separator - Separator version 0.30.2 instantiating with output_dir: audio_temp_file/vocals, output_format: WAV
+2026-12-19 16:09:41,532 - INFO - separator - Using model directory from model_file_dir parameter: ./weights/LongCat-Video-Avatar-1.5/vocal_separator
+2026-12-19 16:09:41,533 - INFO - separator - Operating System: Linux #1 SMP PREEMPT_DYNAMIC Thu Dec 17 00:19:05 EET 2026
+2026-12-19 16:09:41,533 - INFO - separator - System: Linux Node: rg1101 Release: 5.14.0-741.36.1.1.el9_9.aarch64+64k Machine: aarch64 Proc: aarch64
+2026-12-19 16:09:41,533 - INFO - separator - Python Version: 3.12.14
+2026-12-19 16:09:41,533 - INFO - separator - PyTorch Version: 2.13.0+cu130
+2026-12-19 16:09:41,830 - INFO - separator - FFmpeg installed: ffmpeg version 5.1.10 Copyright (c) 2000-2026 the FFmpeg developers
+2026-12-19 16:09:41,832 - INFO - separator - ONNX Runtime CPU package installed with version: 1.32.0
+2026-12-19 16:09:41,833 - INFO - separator - CUDA is available in Torch, setting Torch device to CUDA
+2026-12-19 16:09:41,833 - WARNING - separator - CUDAExecutionProvider not available in ONNXruntime, so acceleration will NOT be enabled
+2026-12-19 16:09:41,833 - INFO - separator - Loading model Kim_Vocal_2.onnx...
+2026-12-19 16:09:41,865 - INFO - separator - Hash of model file ./weights/LongCat-Video-Avatar-1.5/vocal_separator/Kim_Vocal_2.onnx is 970b3f9492014d18fefeedfe4773cb42
+2026-12-19 16:09:42,596 - INFO - separator - Load model duration: 00:00:00
+Generating segment 1/6...
+
+Denoising:   0%|          | 0/8 [00:00<?, ?it/s]
+Denoising:  12%|█▎        | 1/8 [00:06<00:48,  6.91s/it]
+Denoising:  25%|██▌       | 2/8 [00:13<00:41,  6.84s/it]
+Denoising:  38%|███▊      | 3/8 [00:20<00:34,  6.84s/it]
+Denoising:  50%|█████     | 4/8 [00:27<00:27,  6.84s/it]
+Denoising:  62%|██████▎   | 5/8 [00:34<00:20,  6.84s/it]
+Denoising:  75%|███████▌  | 6/8 [00:41<00:13,  6.84s/it]
+Denoising:  88%|████████▊ | 7/8 [00:47<00:06,  6.85s/it]
+Denoising: 100%|██████████| 8/8 [00:54<00:00,  6.85s/it]
+Denoising: 100%|██████████| 8/8 [00:54<00:00,  6.85s/it]
+Generating segment 2/6...
+
+Denoising:   0%|          | 0/8 [00:00<?, ?it/s]
+Denoising:  12%|█▎        | 1/8 [00:06<00:42,  6.14s/it]
+Denoising:  25%|██▌       | 2/8 [00:12<00:36,  6.02s/it]
+Denoising:  38%|███▊      | 3/8 [00:18<00:29,  5.99s/it]
+Denoising:  50%|█████     | 4/8 [00:24<00:23,  5.98s/it]
+Denoising:  62%|██████▎   | 5/8 [00:29<00:17,  5.98s/it]
+Denoising:  75%|███████▌  | 6/8 [00:35<00:11,  5.97s/it]
+Denoising:  88%|████████▊ | 7/8 [00:41<00:05,  5.97s/it]
+Denoising: 100%|██████████| 8/8 [00:47<00:00,  5.97s/it]
+Denoising: 100%|██████████| 8/8 [00:47<00:00,  5.98s/it]
+Generating segment 3/6...
+
+Denoising:   0%|          | 0/8 [00:00<?, ?it/s]
+Denoising:  12%|█▎        | 1/8 [00:06<00:43,  6.15s/it]
+Denoising:  25%|██▌       | 2/8 [00:12<00:36,  6.03s/it]
+Denoising:  38%|███▊      | 3/8 [00:18<00:30,  6.01s/it]
+Denoising:  50%|█████     | 4/8 [00:24<00:23,  5.99s/it]
+Denoising:  62%|██████▎   | 5/8 [00:30<00:17,  5.99s/it]
+Denoising:  75%|███████▌  | 6/8 [00:35<00:11,  5.98s/it]
+Denoising:  88%|████████▊ | 7/8 [00:41<00:05,  5.98s/it]
+Denoising: 100%|██████████| 8/8 [00:47<00:00,  5.98s/it]
+Denoising: 100%|██████████| 8/8 [00:47<00:00,  5.99s/it]
+Generating segment 4/6...
+
+Denoising:   0%|          | 0/8 [00:00<?, ?it/s]
+Denoising:  12%|█▎        | 1/8 [00:06<00:43,  6.15s/it]
+Denoising:  25%|██▌       | 2/8 [00:12<00:36,  6.03s/it]
+Denoising:  38%|███▊      | 3/8 [00:18<00:30,  6.01s/it]
+Denoising:  50%|█████     | 4/8 [00:24<00:23,  5.99s/it]
+Denoising:  62%|██████▎   | 5/8 [00:30<00:17,  5.99s/it]
+Denoising:  75%|███████▌  | 6/8 [00:36<00:11,  5.98s/it]
+Denoising:  88%|████████▊ | 7/8 [00:41<00:05,  5.98s/it]
+Denoising: 100%|██████████| 8/8 [00:47<00:00,  5.98s/it]
+Denoising: 100%|██████████| 8/8 [00:47<00:00,  5.99s/it]
+Generating segment 5/6...
+
+Denoising:   0%|          | 0/8 [00:00<?, ?it/s]
+Denoising:  12%|█▎        | 1/8 [00:06<00:43,  6.15s/it]
+Denoising:  25%|██▌       | 2/8 [00:12<00:36,  6.03s/it]
+Denoising:  38%|███▊      | 3/8 [00:18<00:30,  6.01s/it]
+Denoising:  50%|█████     | 4/8 [00:24<00:23,  6.00s/it]
+Denoising:  62%|██████▎   | 5/8 [00:30<00:17,  5.99s/it]
+Denoising:  75%|███████▌  | 6/8 [00:36<00:11,  5.99s/it]
+Denoising:  88%|████████▊ | 7/8 [00:41<00:05,  5.98s/it]
+Denoising: 100%|██████████| 8/8 [00:47<00:00,  5.98s/it]
+Denoising: 100%|██████████| 8/8 [00:47<00:00,  6.00s/it]
+Generating segment 6/6...
+
+Denoising:   0%|          | 0/8 [00:00<?, ?it/s]
+Denoising:  12%|█▎        | 1/8 [00:06<00:43,  6.15s/it]
+Denoising:  25%|██▌       | 2/8 [00:12<00:36,  6.03s/it]
+Denoising:  38%|███▊      | 3/8 [00:18<00:30,  6.01s/it]
+Denoising:  50%|█████     | 4/8 [00:24<00:23,  6.00s/it]
+Denoising:  62%|██████▎   | 5/8 [00:30<00:17,  5.99s/it]
+Denoising:  75%|███████▌  | 6/8 [00:36<00:11,  5.99s/it]
+Denoising:  88%|████████▊ | 7/8 [00:42<00:05,  5.98s/it]
+Denoising: 100%|██████████| 8/8 [00:47<00:00,  5.98s/it]
+Denoising: 100%|██████████| 8/8 [00:47<00:00,  6.00s/it]
+[rank0]:[W1219 16:19:58.597479213 ProcessGroupNCCL.cpp:1624] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+
+real	12m6.688s
+user	41m9.707s
+sys	0m26.186s
